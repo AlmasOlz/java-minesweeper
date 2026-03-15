@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.projectsrsp.GameController">
+
+    <top>
+        <VBox spacing="10">
+            <MenuBar>
+                <Menu text="Игра">
+                    <MenuItem text="Жаңа ойың" onAction="#newGame"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Шығу" onAction="#exitGame"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox spacing="20" alignment="CENTER" style="-fx-background-color: #eee; -fx-padding: 10;">
+
+                <Label fx:id="minesLabel" text="Мины: 10"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"/>
+
+                <ComboBox fx:id="difficultyBox" onAction="#newGame">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Easy"/>
+                            <String fx:value="Medium"/>
+                            <String fx:value="Hard"/>
+                        </FXCollections>
+                    </items>
+                    <value>
+                        <String fx:value="Easy"/>
+                    </value>
+                </ComboBox>
+
+                <Label fx:id="timerLabel" text="Время: 0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-font-family: 'Courier New';"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: transparent;">
+            <StackPane style="-fx-padding: 20;">
+                <GridPane fx:id="grid"
+                          alignment="CENTER"
+                          hgap="1"
+                          vgap="1"/>
+            </StackPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
